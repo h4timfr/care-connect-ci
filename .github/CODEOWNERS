@@ -1,4 +1,9 @@
-# The owner reviews the dispatcher, vendored supervisor, and integrity pins.
+# Current effective owner remains @h4timfr; no independent owner is established.
+# An owner-authored PR cannot supply its own independent approval.
+# Required approval count is one; keep Actions paused and the PR blocked until
+# a real eligible reviewer and a reviewed access/ownership arrangement exist.
+# GitHub evaluates CODEOWNERS from the base branch, not this PR's proposed file.
+# Do not add a placeholder, bot, or second identity to manufacture independence.
 * @h4timfr
 /.github/workflows/** @h4timfr
 /.github/ci/** @h4timfr
