@@ -1,15 +1,20 @@
 # Disposable messaging execution and recovery
 
-## Publication
+## Execution hold and publication
 
-1. Review the standalone CI commit and the exact application candidate `871007f3883b29e6767e1b93789132caae866833`. Confirm the candidate's root `vercel.json` excludes `codex/messaging-disposable-verification` from automatic Git deployments. Keep application PRs #3–#6 separate.
-2. Obtain separate approval to create an empty `h4timfr/care-connect-ci` repository and bootstrap its default branch, `main`, with the reviewed standalone commit. Keep deployment integrations disconnected. Establish and verify the required branch rules before permitting dispatch. Apply the access policy in [Security](security.md).
-3. Obtain separate approval to push the exact application candidate to `refs/heads/codex/messaging-disposable-verification` using a normal explicit refspec. The candidate's remaining push workflows target a different branch. Confirm the candidate ref and record the resulting CI main commit.
-4. Verify anonymous read access to the pinned public application commit. Obtain separate approval to dispatch one run against the CI repository's protected main as `@h4timfr`.
+Repository Actions are disabled after the December 14, 2026 security-policy repair. No run is authorized during this hold. See [Security](security.md) for the verified settings, Free-plan/private-visibility limitation, missing independent reviewer and incomplete integration audit. PR #2 remains unmerged; do not bypass its review gate.
 
-   ```bash
-   gh workflow run messaging-disposable-dispatch.yml --repo h4timfr/care-connect-ci --ref main
-   ```
+The original repository-creation steps are historical: this repository already exists publicly, and its `main` ruleset is active. Private visibility has not been authorized or applied. Do not recreate the repository or assume that the old prerequisites were satisfied because historical runs exist.
+
+Before considering any future execution:
+
+1. Close the security policy's visibility, plan-enforcement, genuine-review and app/access blockers, with explicit approval for any security-sensitive access or visibility change. Keep Actions disabled until then.
+2. Review the standalone CI commit and exact application candidate `871007f3883b29e6767e1b93789132caae866833`. Confirm the candidate's root `vercel.json` excludes `codex/messaging-disposable-verification` from automatic Git deployments. Keep application PRs #3–#6 separate.
+3. Preserve the existing default-branch history, controls, manifests and pins. Any candidate or supervisor correction needs its own reviewed change; this policy repair does not authorize repinning or an application push.
+4. Verify anonymous access to the pinned public **application** commit. The CI repository's own checkout is authenticated using its scoped workflow token; no need for anonymous CI read access was found.
+5. After a supported review/access arrangement and genuinely reviewed merge, obtain separate authorization to re-enable repository Actions and to perform a specific zero-cost disposable run as `@h4timfr`. Re-read effective branch rules and workflow permissions before execution.
+
+No executable dispatch command is included here during the hold. The existing workflow identity is `.github/workflows/messaging-disposable-dispatch.yml`; keeping that file does not authorize running it.
 
 ## Verify the run
 
